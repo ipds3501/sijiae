@@ -1,0 +1,622 @@
+/* ==========================================================================
+   Dashboard E-Office — Logo Lockup, Proportional Floating Card, Square Cards
+   ========================================================================== */
+
+.dash-page {
+  min-height: 100dvh;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Hero Wrapper */
+.dash-hero-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.dash-hero-banner {
+  position: relative;
+  overflow: visible;
+  background: var(--bg-hero);
+  color: var(--text-on-hero);
+  padding: 2.1rem 1.25rem;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+}
+
+.dash-hero-bg-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dash-hero-glow {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 64%);
+  bottom: -160px;
+  right: -60px;
+}
+
+.dash-hero-building {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 95%;
+  max-height: 340px;
+  width: auto;
+  max-width: 55%;
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: 0.9;
+  filter: drop-shadow(0 -6px 24px rgba(0, 0, 0, 0.25));
+}
+
+.dash-hero-inner {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.dash-hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dash-hero-title {
+  font-family: 'Kitchakan', 'Sora', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 0.96;
+  margin: 0 0 0.85rem;
+}
+
+.dash-hero-desc {
+  font-size: 0.95rem;
+  line-height: 1.58;
+  opacity: 0.92;
+  max-width: 530px;
+  margin: 0 0 1.15rem;
+}
+
+.dash-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.dash-badge-accent {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dash-badge-secondary {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: var(--accent-secondary);
+  color: #181c2f;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dash-hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dash-floating-card {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 295px;
+  justify-self: end;
+  margin-bottom: 0;
+  padding: 1.05rem 1.15rem;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+}
+
+.dash-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.dash-summary-head h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.dash-source-pill {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.dash-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.dash-summary-box {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  padding: 0.62rem 0.78rem;
+}
+
+.dash-summary-num {
+  font-family: 'Kitchakan', 'Sora', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.dash-summary-lbl {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Centered Hero Collapse / Expand Toggle */
+.dash-hero-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -18px;
+  position: relative;
+  z-index: 10;
+}
+
+.dash-hero-toggle-wrap.is-collapsed {
+  margin-top: 0;
+  padding-top: 0.7rem;
+}
+
+.dash-collapse-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dash-collapse-icon-btn:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Main Content */
+.dash-main-section {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.65rem 1.25rem 3rem;
+}
+
+.dash-main-section.hero-collapsed {
+  padding-top: 1.2rem;
+}
+
+.dash-section-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.dash-section-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  margin: 0 0 0.22rem;
+  color: var(--text-primary);
+}
+
+.dash-section-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.dash-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.dash-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.dash-search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Category Selector — Wrap Grid */
+.dash-cats-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.dash-cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dash-cat-tab:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.dash-cat-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-cat-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.dash-cat-tab.active .dash-cat-count {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+/* Mobile quick dropdown for categories */
+.dash-cat-mobile-select {
+  display: none;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0.78rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Year Filter (Manajemen Risiko) */
+.dash-subfilter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+}
+
+.dash-year-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dash-year-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+/* Squarish App Cards — Logo Kiri, Nama + Deskripsi Sejajar Kanan */
+.dash-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1rem;
+}
+
+.app-tile {
+  position: relative;
+  min-height: 152px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.05rem;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.app-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.app-tile:active {
+  transform: scale(0.985);
+}
+
+.app-tile-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.app-squircle-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 7px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.22s ease;
+}
+
+.app-tile:hover .app-squircle-icon {
+  transform: scale(1.06);
+}
+
+.app-squircle-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.app-tile-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.app-tile-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.app-tile-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app-tile-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.app-tile:hover .app-tile-arrow {
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+.app-tile-desc {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app-tile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.app-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.app-cat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.app-meta-pill {
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Team Group (Monitoring) */
+.team-group-section {
+  margin-bottom: 2rem;
+}
+
+.team-group-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 12px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+}
+
+.dash-empty-state {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .dash-hero-banner {
+    min-height: auto;
+    padding: 1.5rem 1.15rem 1.85rem;
+  }
+
+  .dash-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .dash-hero-title {
+    font-size: clamp(1.7rem, 6vw, 2.3rem);
+  }
+
+  .dash-hero-building {
+    max-width: 240px;
+    max-height: 200px;
+    opacity: 0.26;
+  }
+
+  .dash-hero-right {
+    justify-content: flex-start;
+  }
+
+  .dash-floating-card {
+    max-width: 100%;
+    justify-self: stretch;
+    padding: 0.95rem 1rem;
+  }
+
+  .dash-search-wrap {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-cats-wrap {
+    display: none;
+  }
+
+  .dash-cat-mobile-select {
+    display: block;
+  }
+}

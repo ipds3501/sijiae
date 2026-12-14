@@ -1,0 +1,26 @@
+{
+  "name": "SIJI AE - Portal Internal BPS Kabupaten Pacitan",
+  "short_name": "SIJI AE",
+  "description": "Portal terintegrasi aplikasi kerja dan E-Office BPS Kabupaten Pacitan (3501).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111424",
+  "theme_color": "#181c2f",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+/* ==========================================================================
+   Beranda (Home & Login) — Logo Lockup, Full-Right Building, Mobile 1-Page
+   ========================================================================== */
+
+.beranda-page {
+  min-height: 100dvh;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: clip;
+}
+
+.beranda-main {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 46%) 1fr;
+  align-items: stretch;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 2;
+  overflow: clip;
+}
+
+.beranda-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: 2.25rem 2rem 2.25rem max(1.5rem, calc((100vw - 1320px) / 2 + 1.25rem));
+}
+
+.hero-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.hero-big-logo {
+  width: clamp(190px, 18vw, 250px);
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.14));
+}
+
+.hero-title {
+  font-family: 'Kitchakan', 'Sora', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.hero-title-accent {
+  color: var(--accent);
+  text-shadow: 0 2px 18px var(--glow-color);
+}
+
+[data-theme='light'] .hero-title-accent {
+  color: #658e00;
+}
+
+.hero-desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.btn-primary-siji {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1.6rem;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-primary-siji:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary-siji:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.hero-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 520px;
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-value {
+  font-family: 'Kitchakan', 'Sora', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.hero-stat-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Right Visual: Spotlight Kanan Atas & Login */
+.hero-right {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: 500px;
+  padding: 1.75rem 2.25rem 0 1rem;
+  overflow: clip;
+}
+
+.hero-glow-orb {
+  position: absolute;
+  width: min(640px, 95vw);
+  height: min(640px, 95vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 66%);
+  bottom: -80px;
+  right: -60px;
+  z-index: 0;
+  animation: pulseGlow 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-building-img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 94%;
+  max-height: 82vh;
+  width: auto;
+  max-width: 60vw;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.16));
+  pointer-events: none;
+}
+
+.spotlight-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 360px;
+  min-height: 152px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  border-radius: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.spotlight-date {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.spotlight-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+  color: var(--text-primary);
+}
+
+.spotlight-text {
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.spotlight-author {
+  margin: 0.48rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.spotlight-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: var(--accent-secondary);
+  color: #181c2f;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.spotlight-link:hover {
+  transform: translateY(-1px);
+}
+
+.spotlight-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.spotlight-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.spotlight-dot.active {
+  width: 24px;
+  background: var(--accent);
+}
+
+/* Login Card */
+.login-card-panel {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 410px;
+  margin: auto 1.5rem auto auto;
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.login-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 0.85rem;
+}
+
+.login-back-btn:hover {
+  color: var(--text-primary);
+}
+
+.login-card-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0 0 0.22rem;
+}
+
+.login-card-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 0 0 1.15rem;
+}
+
+.login-error-msg {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.siji-field {
+  margin-bottom: 0.9rem;
+}
+
+.siji-field label {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.siji-input {
+  width: 100%;
+  padding: 0.75rem 0.92rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siji-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@media (max-width: 960px) and (min-width: 769px) {
+  .beranda-main {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem 0;
+    gap: 1.25rem;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem 0 0;
+  }
+
+  .hero-brand-lockup {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-desc,
+  .hero-stats-row,
+  .hero-cta-group {
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+  }
+
+  .hero-right {
+    min-height: 320px;
+    align-items: center;
+    padding: 0 0 1.25rem;
+  }
+
+  .hero-building-img {
+    height: auto;
+    width: 100%;
+    max-width: 440px;
+    max-height: 280px;
+    opacity: 0.45;
+  }
+
+  .spotlight-card {
+    max-width: 100%;
+    margin: 0 auto 1.25rem;
+  }
+
+  .login-card-panel {
+    margin: 0 auto 1.5rem;
+  }
+}
+
+/* Mobile 1-Halaman Simetris dengan Gedung & Background Mepet Bawah/Kiri/Kanan */
+@media (max-width: 768px) {
+  .beranda-page {
+    width: 100%;
+    min-height: 100dvh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .beranda-page.is-login-open {
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .beranda-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    padding: 1.15rem 1.25rem 1.25rem;
+    gap: 0.85rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .beranda-bg-layer {
+    position: absolute;
+    inset: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+  }
+
+  .hero-left {
+    width: 100%;
+    max-width: 420px;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    gap: 0.65rem;
+    z-index: 3;
+  }
+
+  .hero-brand-lockup {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .hero-big-logo {
+    width: clamp(120px, 34vw, 155px);
+    height: auto;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    text-align: center;
+  }
+
+  .hero-desc {
+    font-size: 0.84rem;
+    line-height: 1.46;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .hero-cta-group {
+    justify-content: center;
+    margin-top: 0.1rem;
+  }
+
+  .btn-primary-siji {
+    padding: 0.72rem 1.4rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-stats-row {
+    justify-content: center;
+    margin-top: 0.1rem;
+    padding-top: 0.55rem;
+    gap: 1.5rem;
+  }
+
+  .hero-stat-value {
+    font-size: 1.22rem;
+  }
+
+  .hero-right {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 420px;
+    min-height: auto;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+  }
+
+  .hero-glow-orb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 62%;
+    border-radius: 0;
+    background: radial-gradient(ellipse at 50% 100%, var(--glow-color) 0%, transparent 72%);
+    transform: none;
+  }
+
+  .hero-building-img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 210px;
+    max-height: 52vh;
+    object-fit: cover;
+    object-position: bottom center;
+    opacity: 0.78;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .spotlight-card {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+    padding: 0.95rem 1.1rem;
+    margin: 0;
+    z-index: 3;
+  }
+
+  .spotlight-text {
+    font-size: 0.84rem;
+  }
+
+  .login-card-panel {
+    margin: 0 auto 1.25rem;
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 768px) and (max-height: 600px) {
+  .beranda-page {
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
