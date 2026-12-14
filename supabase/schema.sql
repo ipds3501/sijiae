@@ -410,3 +410,41 @@ VALUES
   ('quote', 'RANTAI HATI', NULL, 'Nilai seseorang itu ada pada sesuatu yang dia kerjakan dengan baik', 'Fakhry Aliyudin, SST', '30 September 2026', NULL, true, 3),
   ('inovasi', 'INOVASI', 'Sistem PUSAKA', 'Pendataan Usaha Terpadu UMKM Desa Cantik Ploso', NULL, NULL, 'https://s.bps.go.id/pusaka-pacitan', true, 4)
 ON CONFLICT DO NOTHING;
+
+-- ============================================================================
+-- Storage Bucket untuk Upload Logo / Ikon Aplikasi (app-icons)
+-- ============================================================================
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'app-icons',
+  'app-icons',
+  true,
+  2097152,
+  ARRAY['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', 'image/gif']
+)
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Public read app icons" ON storage.objects;
+CREATE POLICY "Public read app icons"
+  ON storage.objects FOR SELECT
+  TO anon, authenticated
+  USING (bucket_id = 'app-icons');
+
+DROP POLICY IF EXISTS "Admin upload app icons" ON storage.objects;
+CREATE POLICY "Admin upload app icons"
+  ON storage.objects FOR INSERT
+  TO authenticated
+  WITH CHECK (bucket_id = 'app-icons');
+
+DROP POLICY IF EXISTS "Admin update app icons" ON storage.objects;
+CREATE POLICY "Admin update app icons"
+  ON storage.objects FOR UPDATE
+  TO authenticated
+  USING (bucket_id = 'app-icons')
+  WITH CHECK (bucket_id = 'app-icons');
+
+DROP POLICY IF EXISTS "Admin delete app icons" ON storage.objects;
+CREATE POLICY "Admin delete app icons"
+  ON storage.objects FOR DELETE
+  TO authenticated
+  USING (bucket_id = 'app-icons');

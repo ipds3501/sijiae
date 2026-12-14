@@ -40,7 +40,7 @@ export default function IntroSplash() {
         <img src="/Logo.png" alt="Logo SIJI AE" className="intro-logo" />
         <h1 className="intro-title">SIJI AE</h1>
         <p className="intro-expansion">
-          Sistem Informasi Jaringan Integrasi Aplikasi Elektronik
+          E-Office BPS Kabupaten Pacitan
         </p>
         <div className="intro-bar">
           <div className="intro-bar-fill" />

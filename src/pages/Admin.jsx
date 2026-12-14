@@ -7,6 +7,7 @@ import {
   Eye,
   EyeOff,
   FolderPlus,
+  ImagePlus,
   KeyRound,
   LayoutGrid,
   LogOut,
@@ -19,6 +20,7 @@ import {
   UploadCloud,
   UserPlus,
   Users,
+  X,
 } from 'lucide-react';
 import PortalHeader from '../components/PortalHeader';
 import PortalFooter from '../components/PortalFooter';
@@ -37,6 +39,7 @@ import {
   supabase,
 } from '../lib/supabase';
 import { resolveIconUrl } from '../utils/imageUrl';
+import { uploadAppIcon } from '../utils/iconUpload';
 import '../styles/admin.css';
 
 const EMPTY_LINK_FORM = {
@@ -106,6 +109,7 @@ export default function Admin() {
   const [password, setPassword] = useState('');
   const [feedback, setFeedback] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [uploadingIcon, setUploadingIcon] = useState(false);
 
   const [activeTab, setActiveTab] = useState('links');
   const [filterCat, setFilterCat] = useState('Semua');
@@ -310,6 +314,24 @@ export default function Admin() {
     } else {
       showToast('success', nextActive ? 'Item ditampilkan.' : 'Item disembunyikan.');
       await refreshData();
+    }
+  };
+
+  // === UPLOAD LOGO IKON ===
+  const handleIconFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setUploadingIcon(true);
+    try {
+      const result = await uploadAppIcon(file, isSupabaseConfigured ? supabase : null);
+      setLinkForm((prev) => ({ ...prev, ikon: result.url }));
+      showToast('success', 'Logo berhasil diunggah!');
+    } catch (err) {
+      showToast('error', err.message || 'Gagal mengunggah logo.');
+    } finally {
+      setUploadingIcon(false);
     }
   };
 
@@ -875,26 +897,57 @@ export default function Admin() {
                     </div>
 
                     <div className="admin-field">
-                      <label>URL Ikon / Link Google Drive (Opsional)</label>
-                      <div className="admin-icon-preview-row">
-                        <input
-                          type="text"
-                          className="admin-input"
-                          placeholder="Link gambar atau link share Google Drive..."
-                          value={linkForm.ikon}
-                          onChange={(e) => setLinkForm({ ...linkForm, ikon: e.target.value })}
-                        />
-                        {resolveIconUrl(linkForm.ikon) && (
-                          <img
-                            src={resolveIconUrl(linkForm.ikon)}
-                            alt="Preview ikon"
-                            className="admin-icon-preview"
-                            referrerPolicy="no-referrer"
+                      <label>Logo / Ikon Aplikasi (Opsional)</label>
+                      <div className="admin-icon-upload-bar">
+                        <div className="admin-icon-preview-box">
+                          {resolveIconUrl(linkForm.ikon) ? (
+                            <>
+                              <img
+                                src={resolveIconUrl(linkForm.ikon)}
+                                alt="Preview ikon"
+                                className="admin-icon-preview-lg"
+                                referrerPolicy="no-referrer"
+                              />
+                              <button
+                                type="button"
+                                className="admin-icon-clear-btn"
+                                onClick={() => setLinkForm((prev) => ({ ...prev, ikon: '' }))}
+                                title="Hapus ikon"
+                                aria-label="Hapus ikon"
+                              >
+                                <X size={12} />
+                              </button>
+                            </>
+                          ) : (
+                            <ImagePlus size={20} style={{ opacity: 0.45 }} />
+                          )}
+                        </div>
+
+                        <label
+                          className={`admin-upload-btn ${uploadingIcon || busy ? 'is-disabled' : ''}`}
+                        >
+                          <ImagePlus size={15} />
+                          <span>{uploadingIcon ? 'Mengunggah...' : 'Upload Logo'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            disabled={uploadingIcon || busy}
+                            onChange={handleIconFileChange}
                           />
-                        )}
+                        </label>
                       </div>
+
+                      <input
+                        type="text"
+                        className="admin-input"
+                        style={{ marginTop: '0.55rem' }}
+                        placeholder="Atau tempel link gambar / Google Drive..."
+                        value={linkForm.ikon}
+                        onChange={(e) => setLinkForm({ ...linkForm, ikon: e.target.value })}
+                      />
                       <span className="admin-field-hint">
-                        Mendukung link langsung &amp; link share Google Drive
+                        Upload PNG/JPG/WebP/SVG (maks 5 MB) atau tempel link gambar.
                       </span>
                     </div>
 
