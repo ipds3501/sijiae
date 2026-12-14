@@ -1,8 +1,9 @@
-const CACHE_NAME = 'sijiae-v2-cache';
+const CACHE_NAME = 'sijiae-v3-cache';
 const STATIC_ASSETS = [
   '/',
   '/dashboard',
   '/Logo.png',
+  '/icon-sijiae.png',
   '/manifest.webmanifest',
 ];
 
