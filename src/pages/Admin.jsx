@@ -202,7 +202,7 @@ export default function Admin() {
     });
     setBusy(false);
     if (error) {
-      showToast('error', `Login gagal: ${error.message}`);
+      showToast('error', 'Username atau kata sandi Administrator salah.');
     } else {
       showToast('success', 'Berhasil masuk sebagai Administrator.');
     }
@@ -340,6 +340,7 @@ export default function Admin() {
     e.preventDefault();
     if (!requireDatabase()) return;
     setBusy(true);
+    const isUpdate = isPersistedUuid(linkForm.id);
     const payload = {
       nama: linkForm.nama.trim(),
       description: linkForm.description.trim(),
@@ -350,11 +351,11 @@ export default function Admin() {
       year: linkForm.year ? Number(linkForm.year) : null,
       is_active: Boolean(linkForm.is_active),
     };
-    if (!linkForm.id) {
+    if (!isUpdate) {
       payload.sort_order = getNextSortOrder(links);
     }
 
-    const res = linkForm.id
+    const res = isUpdate
       ? await supabase.from('e_office_links').update(payload).eq('id', linkForm.id)
       : await supabase.from('e_office_links').insert([payload]);
 
@@ -362,7 +363,7 @@ export default function Admin() {
     if (res.error) {
       showToast('error', res.error.message);
     } else {
-      showToast('success', linkForm.id ? 'Tautan diperbarui!' : 'Tautan baru ditambahkan!');
+      showToast('success', isUpdate ? 'Tautan diperbarui!' : 'Tautan disimpan ke database!');
       setLinkForm(EMPTY_LINK_FORM);
       refreshData();
     }
@@ -370,6 +371,10 @@ export default function Admin() {
 
   const deleteLink = async (id) => {
     if (!requireDatabase()) return;
+    if (!isPersistedUuid(id)) {
+      showToast('error', 'Data ini masih contoh lokal. Klik "Import Data Awal" terlebih dahulu agar tersimpan di database.');
+      return;
+    }
     if (!window.confirm('Hapus tautan ini?')) return;
     setBusy(true);
     const { error } = await supabase.from('e_office_links').delete().eq('id', id);
@@ -386,22 +391,23 @@ export default function Admin() {
     e.preventDefault();
     if (!requireDatabase()) return;
     setBusy(true);
+    const isUpdate = isPersistedUuid(rtForm.id);
     const payload = {
       badge: rtForm.badge.trim() || 'INFO',
       content: rtForm.content.trim(),
       link_url: rtForm.link_url.trim() || null,
       is_active: Boolean(rtForm.is_active),
     };
-    if (!rtForm.id) {
+    if (!isUpdate) {
       payload.sort_order = getNextSortOrder(runningTexts);
     }
-    const res = rtForm.id
+    const res = isUpdate
       ? await supabase.from('running_texts').update(payload).eq('id', rtForm.id)
       : await supabase.from('running_texts').insert([payload]);
     setBusy(false);
     if (res.error) showToast('error', res.error.message);
     else {
-      showToast('success', rtForm.id ? 'Running text diperbarui!' : 'Running text ditambahkan!');
+      showToast('success', isUpdate ? 'Running text diperbarui!' : 'Running text disimpan ke database!');
       setRtForm(EMPTY_RT_FORM);
       refreshData();
     }
@@ -409,6 +415,10 @@ export default function Admin() {
 
   const deleteRunningText = async (id) => {
     if (!requireDatabase()) return;
+    if (!isPersistedUuid(id)) {
+      showToast('error', 'Data ini masih contoh lokal. Klik "Import Data Awal" terlebih dahulu agar tersimpan di database.');
+      return;
+    }
     if (!window.confirm('Hapus running text ini?')) return;
     setBusy(true);
     const { error } = await supabase.from('running_texts').delete().eq('id', id);
@@ -425,6 +435,7 @@ export default function Admin() {
     e.preventDefault();
     if (!requireDatabase()) return;
     setBusy(true);
+    const isUpdate = isPersistedUuid(infoForm.id);
     const payload = {
       type: infoForm.type,
       badge: infoForm.badge.trim() || (infoForm.type === 'inovasi' ? 'INOVASI' : 'RANTAI HATI'),
@@ -435,16 +446,16 @@ export default function Admin() {
       link_url: infoForm.link_url.trim() || null,
       is_active: Boolean(infoForm.is_active),
     };
-    if (!infoForm.id) {
+    if (!isUpdate) {
       payload.sort_order = getNextSortOrder(infoCards);
     }
-    const res = infoForm.id
+    const res = isUpdate
       ? await supabase.from('info_cards').update(payload).eq('id', infoForm.id)
       : await supabase.from('info_cards').insert([payload]);
     setBusy(false);
     if (res.error) showToast('error', res.error.message);
     else {
-      showToast('success', infoForm.id ? 'Info box diperbarui!' : 'Info box ditambahkan!');
+      showToast('success', isUpdate ? 'Info box diperbarui!' : 'Info box disimpan ke database!');
       setInfoForm(EMPTY_INFO_FORM);
       refreshData();
     }
@@ -452,6 +463,10 @@ export default function Admin() {
 
   const deleteInfoCard = async (id) => {
     if (!requireDatabase()) return;
+    if (!isPersistedUuid(id)) {
+      showToast('error', 'Data ini masih contoh lokal. Klik "Import Data Awal" terlebih dahulu agar tersimpan di database.');
+      return;
+    }
     if (!window.confirm('Hapus info box ini?')) return;
     setBusy(true);
     const { error } = await supabase.from('info_cards').delete().eq('id', id);
@@ -468,21 +483,22 @@ export default function Admin() {
     e.preventDefault();
     if (!requireDatabase()) return;
     setBusy(true);
+    const isUpdate = isPersistedUuid(catForm.id);
     const payload = {
       name: catForm.name.trim(),
       color: catForm.color || '#3b82f6',
       is_active: Boolean(catForm.is_active),
     };
-    if (!catForm.id) {
+    if (!isUpdate) {
       payload.sort_order = getNextSortOrder(categories);
     }
-    const res = catForm.id
+    const res = isUpdate
       ? await supabase.from('e_office_categories').update(payload).eq('id', catForm.id)
       : await supabase.from('e_office_categories').insert([payload]);
     setBusy(false);
     if (res.error) showToast('error', res.error.message);
     else {
-      showToast('success', catForm.id ? 'Kategori diperbarui!' : 'Kategori baru ditambahkan!');
+      showToast('success', isUpdate ? 'Kategori diperbarui!' : 'Kategori disimpan ke database!');
       setCatForm(EMPTY_CAT_FORM);
       refreshData();
     }
@@ -490,6 +506,10 @@ export default function Admin() {
 
   const deleteCategory = async (id) => {
     if (!requireDatabase()) return;
+    if (!isPersistedUuid(id)) {
+      showToast('error', 'Data ini masih contoh lokal. Klik "Import Data Awal" terlebih dahulu agar tersimpan di database.');
+      return;
+    }
     if (!window.confirm('Hapus kategori ini?')) return;
     setBusy(true);
     const { error } = await supabase.from('e_office_categories').delete().eq('id', id);
@@ -742,16 +762,17 @@ export default function Admin() {
           </div>
         )}
 
-        {!isSupabaseConfigured && (
-          <div className="admin-alert">
-            <strong>Info Koneksi Database:</strong> Pengaturan koneksi server belum terpasang di
-            konfigurasi environment. Hubungi pengelola sistem untuk mengaktifkan penyimpanan server.
-          </div>
-        )}
-
         {authLoading ? (
           <div className="admin-card">Memeriksa sesi administrator...</div>
-        ) : isSupabaseConfigured && !session ? (
+        ) : !isSupabaseConfigured ? (
+          <div className="admin-card admin-auth-box">
+            <h2 className="admin-card-title">Database Belum Terhubung</h2>
+            <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: 0 }}>
+              Koneksi database belum dikonfigurasi. Hubungi pengelola sistem untuk mengaktifkan
+              layanan autentikasi dan penyimpanan data.
+            </p>
+          </div>
+        ) : !session ? (
           <div className="admin-card admin-auth-box anim-scale-in">
             <h2 className="admin-card-title">Login Administrator</h2>
             <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 0 }}>
@@ -787,6 +808,34 @@ export default function Admin() {
           </div>
         ) : (
           <>
+            {source === 'supabase-empty' && (
+              <div
+                className="admin-alert"
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem',
+                }}
+              >
+                <span>
+                  Daftar E-Office di database masih kosong (saat ini menampilkan contoh lokal).
+                  Import data awal agar seluruh tautan bisa langsung diedit, diatur urutannya, atau
+                  dihapus.
+                </span>
+                <button
+                  type="button"
+                  className="admin-btn-primary"
+                  disabled={busy}
+                  onClick={seedInitialData}
+                >
+                  <UploadCloud size={15} />
+                  <span>Import Data Awal Sekarang</span>
+                </button>
+              </div>
+            )}
+
             {/* Navigation Tabs */}
             <div className="admin-tabs">
               <button

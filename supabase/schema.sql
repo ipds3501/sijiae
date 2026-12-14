@@ -411,6 +411,17 @@ VALUES
   ('inovasi', 'INOVASI', 'Sistem PUSAKA', 'Pendataan Usaha Terpadu UMKM Desa Cantik Ploso', NULL, NULL, 'https://s.bps.go.id/pusaka-pacitan', true, 4)
 ON CONFLICT DO NOTHING;
 
+-- Akun Pegawai default (username: pegawai3501 | password: bps3501)
+INSERT INTO public.portal_users (username, full_name, role, password_hash, is_active)
+VALUES (
+  'pegawai3501',
+  'Pegawai BPS 3501',
+  'pegawai',
+  extensions.crypt('bps3501', extensions.gen_salt('bf')),
+  true
+)
+ON CONFLICT (username) DO NOTHING;
+
 -- ============================================================================
 -- Storage Bucket untuk Upload Logo / Ikon Aplikasi (app-icons)
 -- ============================================================================

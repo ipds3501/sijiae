@@ -9,6 +9,8 @@
   flex-direction: column;
   background: var(--bg-page);
   color: var(--text-primary);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .admin-main {
@@ -17,6 +19,7 @@
   max-width: 1320px;
   margin: 0 auto;
   padding: 2rem 1.25rem 3.5rem;
+  overflow-x: clip;
 }
 
 .admin-header-bar {
@@ -110,9 +113,14 @@
 
 .admin-grid-layout {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
+}
+
+.admin-grid-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .admin-card {
@@ -121,6 +129,9 @@
   border-radius: 20px;
   padding: 1.35rem;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .admin-card-title {
@@ -153,6 +164,7 @@
 .admin-select,
 .admin-textarea {
   width: 100%;
+  max-width: 100%;
   padding: 0.68rem 0.85rem;
   border-radius: 11px;
   border: 1px solid var(--border-strong);
@@ -161,6 +173,10 @@
   font-family: 'Inter', sans-serif;
   font-size: 0.88rem;
   outline: none;
+}
+
+.admin-textarea {
+  resize: vertical;
 }
 
 .admin-input:focus,
@@ -399,6 +415,8 @@
   border-radius: 14px;
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-color);
+  max-width: 100%;
+  min-width: 0;
   transition: opacity 0.2s ease;
 }
 
@@ -415,18 +433,20 @@
   font-family: 'Sora', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
-  margin: 0 0 0.18rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin: 0 0 0.22rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
 }
 
 .admin-item-meta {
   font-size: 0.78rem;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
 }
 
 .admin-item-actions {
@@ -443,7 +463,7 @@
 
 @media (max-width: 960px) {
   .admin-grid-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

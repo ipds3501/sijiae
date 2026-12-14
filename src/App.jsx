@@ -47,41 +47,69 @@ export default function App() {
 
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
-    const cleanUser = username.trim().split('@')[0];
+    const rawUser = username.trim();
+    const cleanUser = rawUser.split('@')[0];
     if (!cleanUser || !password.trim()) {
       setLoginError('Masukkan Username dan Kata Sandi terlebih dahulu.');
       return;
     }
 
-    setLoginError('');
-    if (isSupabaseConfigured && supabase) {
-      setLoginBusy(true);
-      try {
-        const { data, error } = await supabase.rpc('verify_portal_login', {
-          p_username: cleanUser,
-          p_password: password,
-        });
-
-        if (!error && data) {
-          if (data.ok) {
-            loginEmployee(data.username, data.full_name || '');
-            navigate('/dashboard');
-            return;
-          }
-          if (data.has_users) {
-            setLoginError('Username atau kata sandi salah.');
-            return;
-          }
-        }
-      } catch {
-        // Fallback if RPC not yet installed
-      } finally {
-        setLoginBusy(false);
-      }
+    if (!isSupabaseConfigured || !supabase) {
+      setLoginError('Layanan autentikasi belum siap. Hubungi Administrator.');
+      return;
     }
 
-    loginEmployee(cleanUser);
-    navigate('/dashboard');
+    setLoginError('');
+    setLoginBusy(true);
+    try {
+      // Tahap 1: Cek apakah akun merupakan Administrator
+      let adminEmail = rawUser.includes('@') ? rawUser : null;
+      if (!adminEmail) {
+        const { data: resolvedEmail } = await supabase.rpc('resolve_admin_email', {
+          p_username: cleanUser,
+        });
+        adminEmail = resolvedEmail || null;
+      }
+
+      if (adminEmail) {
+        const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
+          email: adminEmail,
+          password,
+        });
+        if (!authErr && authData?.session) {
+          navigate('/dashboard');
+          return;
+        }
+      }
+
+      // Tahap 2: Cek akun Pegawai di portal_users
+      const { data, error } = await supabase.rpc('verify_portal_login', {
+        p_username: cleanUser,
+        p_password: password,
+      });
+
+      if (error) {
+        setLoginError('Gagal memverifikasi akun. Pastikan skema database sudah dijalankan.');
+        return;
+      }
+
+      if (!data?.has_users) {
+        setLoginError('Belum ada akun pegawai terdaftar. Hubungi Administrator.');
+        return;
+      }
+
+      if (!data?.ok) {
+        setLoginError('Username atau kata sandi salah.');
+        return;
+      }
+
+      loginEmployee(data.username, data.full_name || '');
+      navigate('/dashboard');
+    } catch {
+      setLoginError('Terjadi kesalahan saat memverifikasi login.');
+    } finally {
+      setLoginBusy(false);
+    }
   };
 
   return (
