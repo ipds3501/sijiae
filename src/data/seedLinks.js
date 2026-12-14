@@ -30,14 +30,6 @@ export const INITIAL_CATEGORIES = CATEGORIES.map((name, idx) => ({
 
 export const INITIAL_RUNNING_TEXTS = [
   {
-    id: 'rt-1',
-    badge: 'PENGUMUMAN',
-    content: 'Selamat datang di SIJI AE v2.0 — Portal Internal Terintegrasi BPS Kabupaten Pacitan (3501).',
-    link_url: '',
-    is_active: true,
-    sort_order: 1,
-  },
-  {
     id: 'rt-2',
     badge: 'E-OFFICE',
     content: 'Seluruh daftar aplikasi & tautan kini dikelola secara dinamis melalui Portal Admin SIJI AE.',
